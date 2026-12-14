@@ -78,7 +78,7 @@ resource "aws_subnet" "db" {
 }
 
 resource "aws_eip" "nat" {
-  vpc = true
+  domain = "vpc"
 
   tags = merge(var.tags, {
     Name = "${var.project_name}-${var.environment}-nat-eip"

@@ -136,7 +136,7 @@ variable "db_engine" {
 variable "db_engine_version" {
   description = "Database engine version."
   type        = string
-  default     = "15.3"
+  default     = "15"
 }
 
 variable "db_port" {

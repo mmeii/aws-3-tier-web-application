@@ -48,7 +48,7 @@ locals {
 
   merged_user_data = trimspace(join("\n", [
     for script in [local.base_user_data, var.additional_user_data]
-    : script if script != null && trim(script) != ""
+    : script if script != null && trimspace(script) != ""
   ]))
 }
 
@@ -63,6 +63,17 @@ resource "aws_security_group" "alb" {
     to_port     = 80
     protocol    = "tcp"
     cidr_blocks = var.alb_ingress_cidrs
+  }
+
+  dynamic "ingress" {
+    for_each = var.enable_https_listener ? [443] : []
+    content {
+      description = "HTTPS"
+      from_port   = ingress.value
+      to_port     = ingress.value
+      protocol    = "tcp"
+      cidr_blocks = var.alb_ingress_cidrs
+    }
   }
 
   egress {
